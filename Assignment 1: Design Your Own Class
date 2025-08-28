@@ -1,0 +1,118 @@
+class Superhero:
+    # Class attribute
+    universe = "Comic Universe"
+    
+    # Constructor to initialize objects with unique values
+    def __init__(self, name, secret_identity, powers, weakness, energy_level=100):
+        self.name = name
+        self.secret_identity = secret_identity
+        self.powers = powers  # This should be a list
+        self.weakness = weakness
+        self.energy_level = energy_level
+        self.is_hero = True  # Default to hero, not villain
+    
+    # Method to display superhero information
+    def display_info(self):
+        print(f"Superhero: {self.name}")
+        print(f"Secret Identity: {self.secret_identity}")
+        print(f"Powers: {', '.join(self.powers)}")
+        print(f"Weakness: {self.weakness}")
+        print(f"Energy Level: {self.energy_level}%")
+        print(f"Alignment: {'Hero' if self.is_hero else 'Villain'}")
+        print("-" * 30)
+    
+    # Method to use a power
+    def use_power(self, power_index):
+        if power_index < len(self.powers):
+            if self.energy_level >= 10:
+                print(f"{self.name} uses {self.powers[power_index]}!")
+                self.energy_level -= 10
+                return True
+            else:
+                print(f"{self.name} is too tired to use powers!")
+                return False
+        else:
+            print(f"{self.name} doesn't have that power!")
+            return False
+    
+    # Method to recharge energy
+    def recharge(self):
+        print(f"{self.name} is recharging...")
+        self.energy_level = min(100, self.energy_level + 30)
+        print(f"Energy level is now {self.energy_level}%")
+    
+    # Method to change alignment
+    def turn_villain(self):
+        self.is_hero = False
+        print(f"{self.name} has turned to the dark side! 😈")
+    
+    # Method to change back to hero
+    def turn_hero(self):
+        self.is_hero = True
+        print(f"{self.name} has redeemed themselves! 😇")
+
+
+# Inheritance example: Creating a specific type of superhero
+class Mutant(Superhero):
+    def __init__(self, name, secret_identity, powers, weakness, energy_level=100, mutation_level="Alpha"):
+        super().__init__(name, secret_identity, powers, weakness, energy_level)
+        self.mutation_level = mutation_level  # Alpha, Beta, Omega, etc.
+    
+    # Override the display_info method to include mutation level
+    def display_info(self):
+        super().display_info()
+        print(f"Mutation Level: {self.mutation_level}")
+        print("-" * 30)
+    
+    # Special method only for mutants
+    def evolve(self):
+        print(f"{self.name}'s mutation is evolving!")
+        if self.mutation_level == "Alpha":
+            self.mutation_level = "Omega"
+            print(f"{self.name} is now an Omega-level mutant!")
+        else:
+            print(f"{self.name} is already at the highest mutation level!")
+
+
+# Create some superhero instances
+superman = Superhero("Superman", "Clark Kent", 
+                    ["Flight", "Super Strength", "Heat Vision", "X-Ray Vision"], 
+                    "Kryptonite", 85)
+
+batman = Superhero("Batman", "Bruce Wayne", 
+                  ["Martial Arts", "Detective Skills", "Technology Mastery"], 
+                  "No Superpowers", 70)
+
+# Create a mutant (inherited from Superhero)
+wolverine = Mutant("Wolverine", "Logan", 
+                  ["Healing Factor", "Adamantium Claws", "Enhanced Senses"], 
+                  "Magnets", 90, "Beta")
+
+# Display information about our heroes
+print("SUPERHERO PROFILES:")
+print("=" * 50)
+superman.display_info()
+batman.display_info()
+wolverine.display_info()
+
+# Demonstrate methods
+print("ACTION SCENES:")
+print("=" * 50)
+superman.use_power(0)  # Flight
+superman.use_power(2)  # Heat Vision
+print(f"Superman's energy: {superman.energy_level}%")
+
+batman.use_power(1)  # Detective Skills
+batman.recharge()
+
+wolverine.use_power(1)  # Adamantium Claws
+wolverine.evolve()
+wolverine.display_info()
+
+# Demonstrate polymorphism
+print("POLYMORPHISM DEMONSTRATION:")
+print("=" * 50)
+heroes = [superman, batman, wolverine]
+
+for hero in heroes:
+    hero.use_power(0)  # Each hero uses their first power differently
