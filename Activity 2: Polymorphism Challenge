@@ -1,0 +1,62 @@
+class Animal:
+    def __init__(self, name, habitat):
+        self.name = name
+        self.habitat = habitat
+    
+    def move(self):
+        pass  # To be implemented by subclasses
+    
+    def speak(self):
+        pass  # To be implemented by subclasses
+
+
+class Bird(Animal):
+    def __init__(self, name, habitat, wingspan):
+        super().__init__(name, habitat)
+        self.wingspan = wingspan
+    
+    def move(self):
+        return f"{self.name} is flying 🕊️ with its {self.wingspan}cm wingspan!"
+    
+    def speak(self):
+        return f"{self.name} says: Tweet tweet! 🎵"
+
+
+class Fish(Animal):
+    def __init__(self, name, habitat, fin_count):
+        super().__init__(name, habitat)
+        self.fin_count = fin_count
+    
+    def move(self):
+        return f"{self.name} is swimming 🐟 with its {self.fin_count} fins!"
+    
+    def speak(self):
+        return f"{self.name} says: Glub glub! 💧"
+
+
+class Mammal(Animal):
+    def __init__(self, name, habitat, leg_count):
+        super().__init__(name, habitat)
+        self.leg_count = leg_count
+    
+    def move(self):
+        return f"{self.name} is running 🐾 on its {self.leg_count} legs!"
+    
+    def speak(self):
+        return f"{self.name} says: Grrr! 🐾"
+
+
+# Create instances of different animals
+eagle = Bird("Eddie Eagle", "Mountains", 200)
+salmon = Fish("Sally Salmon", "Rivers", 7)
+cheetah = Mammal("Charlie Cheetah", "Savannah", 4)
+
+# Demonstrate polymorphism
+animals = [eagle, salmon, cheetah]
+
+print("ANIMAL MOVEMENT DEMONSTRATION:")
+print("=" * 50)
+for animal in animals:
+    print(animal.move())
+    print(animal.speak())
+    print()
